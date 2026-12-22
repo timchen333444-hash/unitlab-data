@@ -105,7 +105,8 @@ def sharpapi():
             calls += 1
             rows = [r for r in d.get("data", []) if r.get("is_player_prop")]
             ATTEMPTS.append(f"sharpapi {lg}: {len(d.get('data', []))} rows, {len(rows)} props")
-            props += [{k: r.get(k) for k in keep} for r in rows]
+            props += [{k: v for k, v in r.items() if k in keep or "player" in k or "participant" in k}
+                      for r in rows]
             pg = d.get("pagination") or {}
             cursor = pg.get("next_cursor")
             if not pg.get("has_more") or not cursor:
