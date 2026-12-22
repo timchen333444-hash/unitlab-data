@@ -1,0 +1,213 @@
+timestamp,path,previous,current
+2026-12-22T00:28:10+00:00,[0].away.abbreviation,,SCU
+2026-12-22T00:28:10+00:00,[0].away.id,,santa_clara_broncos
+2026-12-22T00:28:10+00:00,[0].away.logo,,https://cdn.sharpapi.io/teams/basketball/349.png
+2026-12-22T00:28:10+00:00,[0].away.name,,Santa Clara Broncos
+2026-12-22T00:28:10+00:00,[0].away.numerical_id,,349
+2026-12-22T00:28:10+00:00,[0].away_team,,Santa Clara
+2026-12-22T00:28:10+00:00,[0].deep_link,,https://api.sharpapi.io/api/v1/deeplink/85941702288029
+2026-12-22T00:28:10+00:00,[0].event_id,,ncaab_boisestatebroncos_santaclarabroncos_2026-12-21_b2
+2026-12-22T00:28:10+00:00,[0].event_start_time,,2026-12-21T22:30Z
+2026-12-22T00:28:10+00:00,[0].event_uuid,,0ea0638210a1e399
+2026-12-22T00:28:10+00:00,[0].external_event_id,,35231392
+2026-12-22T00:28:10+00:00,[0].grouping_key,,default
+2026-12-22T00:28:10+00:00,[0].home.abbreviation,,BOIS
+2026-12-22T00:28:10+00:00,[0].home.id,,boise_state_broncos
+2026-12-22T00:28:10+00:00,[0].home.logo,,https://cdn.sharpapi.io/teams/basketball/58.png
+2026-12-22T00:28:10+00:00,[0].home.name,,Boise State Broncos
+2026-12-22T00:28:10+00:00,[0].home.numerical_id,,58
+2026-12-22T00:28:10+00:00,[0].home_team,,Boise State
+2026-12-22T00:28:10+00:00,[0].id,,85941702288029
+2026-12-22T00:28:10+00:00,[0].is_active,,False
+2026-12-22T00:28:10+00:00,[0].is_alternate_line,,False
+2026-12-22T00:28:10+00:00,[0].is_impossible_scoreline,,False
+2026-12-22T00:28:10+00:00,[0].is_live,,True
+2026-12-22T00:28:10+00:00,[0].is_main_line,,True
+2026-12-22T00:28:10+00:00,[0].is_player_prop,,False
+2026-12-22T00:28:10+00:00,[0].is_stale_pregame_price,,False
+2026-12-22T00:28:10+00:00,[0].league,,ncaab
+2026-12-22T00:28:10+00:00,[0].line,,
+2026-12-22T00:28:10+00:00,[0].market_id,,399400932
+2026-12-22T00:28:10+00:00,[0].market_type,,correct_score
+2026-12-22T00:28:10+00:00,[0].odds_american,,2800
+2026-12-22T00:28:10+00:00,[0].odds_decimal,,29
+2026-12-22T00:28:10+00:00,[0].odds_probability,,0.0345
+2026-12-22T00:28:10+00:00,[0].price_updated_at,,2026-12-22T00:27:05.500195Z
+2026-12-22T00:28:10+00:00,[0].selection,,Boise State 84:68 Santa Clara
+2026-12-22T00:28:10+00:00,[0].selection_id,,0QA399400932#2413566846_13L92483Q1-242615562Q20
+2026-12-22T00:28:10+00:00,[0].selection_type,,84_68
+2026-12-22T00:28:10+00:00,[0].sport,,basketball
+2026-12-22T00:28:10+00:00,[0].sportsbook,,draftkings
+2026-12-22T00:28:10+00:00,[0].team_side,,home
+2026-12-22T00:28:10+00:00,[0].timestamp,,2026-12-22T00:28:09.015267097Z
+2026-12-22T00:28:10+00:00,[1].away.abbreviation,,SCU
+2026-12-22T00:28:10+00:00,[1].away.id,,santa_clara_broncos
+2026-12-22T00:28:10+00:00,[1].away.logo,,https://cdn.sharpapi.io/teams/basketball/349.png
+2026-12-22T00:28:10+00:00,[1].away.name,,Santa Clara Broncos
+2026-12-22T00:28:10+00:00,[1].away.numerical_id,,349
+2026-12-22T00:28:10+00:00,[1].away_team,,Santa Clara
+2026-12-22T00:28:10+00:00,[1].deep_link,,https://api.sharpapi.io/api/v1/deeplink/116629140708856
+2026-12-22T00:28:10+00:00,[1].event_id,,ncaab_boisestatebroncos_santaclarabroncos_2026-12-21_b2
+2026-12-22T00:28:10+00:00,[1].event_start_time,,2026-12-21T22:30Z
+2026-12-22T00:28:10+00:00,[1].event_uuid,,0ea0638210a1e399
+2026-12-22T00:28:10+00:00,[1].external_event_id,,35231392
+2026-12-22T00:28:10+00:00,[1].grouping_key,,default
+2026-12-22T00:28:10+00:00,[1].home.abbreviation,,BOIS
+2026-12-22T00:28:10+00:00,[1].home.id,,boise_state_broncos
+2026-12-22T00:28:10+00:00,[1].home.logo,,https://cdn.sharpapi.io/teams/basketball/58.png
+2026-12-22T00:28:10+00:00,[1].home.name,,Boise State Broncos
+2026-12-22T00:28:10+00:00,[1].home.numerical_id,,58
+2026-12-22T00:28:10+00:00,[1].home_team,,Boise State
+2026-12-22T00:28:10+00:00,[1].id,,116629140708856
+2026-12-22T00:28:10+00:00,[1].is_active,,False
+2026-12-22T00:28:10+00:00,[1].is_alternate_line,,False
+2026-12-22T00:28:10+00:00,[1].is_impossible_scoreline,,False
+2026-12-22T00:28:10+00:00,[1].is_live,,True
+2026-12-22T00:28:10+00:00,[1].is_main_line,,True
+2026-12-22T00:28:10+00:00,[1].is_player_prop,,False
+2026-12-22T00:28:10+00:00,[1].is_stale_pregame_price,,False
+2026-12-22T00:28:10+00:00,[1].league,,ncaab
+2026-12-22T00:28:10+00:00,[1].line,,
+2026-12-22T00:28:10+00:00,[1].market_id,,1_87777005
+2026-12-22T00:28:10+00:00,[1].market_type,,moneyline
+2026-12-22T00:28:10+00:00,[1].odds_american,,10000
+2026-12-22T00:28:10+00:00,[1].odds_decimal,,101
+2026-12-22T00:28:10+00:00,[1].odds_probability,,0.0099
+2026-12-22T00:28:10+00:00,[1].price_updated_at,,2026-12-22T00:23:43.993896Z
+2026-12-22T00:28:10+00:00,[1].selection,,Santa Clara
+2026-12-22T00:28:10+00:00,[1].selection_id,,0ML87777005_3
+2026-12-22T00:28:10+00:00,[1].selection_type,,away
+2026-12-22T00:28:10+00:00,[1].sport,,basketball
+2026-12-22T00:28:10+00:00,[1].sportsbook,,draftkings
+2026-12-22T00:28:10+00:00,[1].team_id,,santa_clara_broncos
+2026-12-22T00:28:10+00:00,[1].team_side,,away
+2026-12-22T00:28:10+00:00,[1].timestamp,,2026-12-22T00:28:09.015267097Z
+2026-12-22T00:28:10+00:00,[2].away.id,,ec_pinheiros
+2026-12-22T00:28:10+00:00,[2].away.name,,EC Pinheiros
+2026-12-22T00:28:10+00:00,[2].away.numerical_id,,31160
+2026-12-22T00:28:10+00:00,[2].away_team,,EC Pinheiros SP
+2026-12-22T00:28:10+00:00,[2].deep_link,,https://api.sharpapi.io/api/v1/deeplink/11482332018123
+2026-12-22T00:28:10+00:00,[2].event_id,,brazil_-_nbb_botafogo_pinheirossp_2026-12-21_b3
+2026-12-22T00:28:10+00:00,[2].event_start_time,,2026-12-21T23:00Z
+2026-12-22T00:28:10+00:00,[2].event_uuid,,9cfde8988497af22
+2026-12-22T00:28:10+00:00,[2].external_event_id,,36456798
+2026-12-22T00:28:10+00:00,[2].external_market_id,,42.636061237
+2026-12-22T00:28:10+00:00,[2].grouping_key,,default
+2026-12-22T00:28:10+00:00,[2].home.id,,botafogo_basquete
+2026-12-22T00:28:10+00:00,[2].home.name,,Botafogo Basquete
+2026-12-22T00:28:10+00:00,[2].home.numerical_id,,31147
+2026-12-22T00:28:10+00:00,[2].home_team,,Botafogo
+2026-12-22T00:28:10+00:00,[2].id,,11482332018123
+2026-12-22T00:28:10+00:00,[2].is_active,,True
+2026-12-22T00:28:10+00:00,[2].is_alternate_line,,False
+2026-12-22T00:28:10+00:00,[2].is_impossible_scoreline,,False
+2026-12-22T00:28:10+00:00,[2].is_live,,True
+2026-12-22T00:28:10+00:00,[2].is_main_line,,True
+2026-12-22T00:28:10+00:00,[2].is_player_prop,,False
+2026-12-22T00:28:10+00:00,[2].is_stale_pregame_price,,False
+2026-12-22T00:28:10+00:00,[2].league,,brazil_-_nbb
+2026-12-22T00:28:10+00:00,[2].league_ref.id,,brazil_-_nbb
+2026-12-22T00:28:10+00:00,[2].league_ref.label,,Brazil - NBB
+2026-12-22T00:28:10+00:00,[2].league_ref.numerical_id,,60
+2026-12-22T00:28:10+00:00,[2].line,,
+2026-12-22T00:28:10+00:00,[2].market_id,,720.203628743
+2026-12-22T00:28:10+00:00,[2].market_ref.id,,4th_quarter_moneyline_3-way
+2026-12-22T00:28:10+00:00,[2].market_ref.label,,4th Quarter Moneyline 3-Way
+2026-12-22T00:28:10+00:00,[2].market_ref.numerical_id,,609
+2026-12-22T00:28:10+00:00,[2].market_segment,,4th_quarter
+2026-12-22T00:28:10+00:00,[2].market_type,,4th_quarter_moneyline_3-way
+2026-12-22T00:28:10+00:00,[2].odds_american,,1200
+2026-12-22T00:28:10+00:00,[2].odds_decimal,,13
+2026-12-22T00:28:10+00:00,[2].odds_probability,,0.0769
+2026-12-22T00:28:10+00:00,[2].price_updated_at,,2026-12-22T00:26:15.060630Z
+2026-12-22T00:28:10+00:00,[2].selection,,Draw
+2026-12-22T00:28:10+00:00,[2].selection_id,,7607531
+2026-12-22T00:28:10+00:00,[2].selection_type,,draw
+2026-12-22T00:28:10+00:00,[2].sport,,basketball
+2026-12-22T00:28:10+00:00,[2].sport_ref.id,,basketball
+2026-12-22T00:28:10+00:00,[2].sport_ref.name,,Basketball
+2026-12-22T00:28:10+00:00,[2].sport_ref.numerical_id,,4
+2026-12-22T00:28:10+00:00,[2].sportsbook,,fanduel
+2026-12-22T00:28:10+00:00,[2].sportsbook_ref.id,,fanduel
+2026-12-22T00:28:10+00:00,[2].sportsbook_ref.label,,FanDuel
+2026-12-22T00:28:10+00:00,[2].sportsbook_ref.numerical_id,,19
+2026-12-22T00:28:10+00:00,[2].team_side,,draw
+2026-12-22T00:28:10+00:00,[2].timestamp,,2026-12-22T00:28:04.110385512Z
+2026-12-22T00:28:10+00:00,[3].away.id,,cruzeiro_basquete
+2026-12-22T00:28:10+00:00,[3].away.name,,Cruzeiro Basquete
+2026-12-22T00:28:10+00:00,[3].away.numerical_id,,31151
+2026-12-22T00:28:10+00:00,[3].away_team,,Cruzeiro
+2026-12-22T00:28:10+00:00,[3].deep_link,,https://api.sharpapi.io/api/v1/deeplink/117406867061415
+2026-12-22T00:28:10+00:00,[3].event_id,,brazil_-_nbb_corinthianspaulista_cruzeiro_2026-12-21_b3
+2026-12-22T00:28:10+00:00,[3].event_start_time,,2026-12-21T23:00Z
+2026-12-22T00:28:10+00:00,[3].event_uuid,,4fae2699085f9872
+2026-12-22T00:28:10+00:00,[3].external_event_id,,35228369
+2026-12-22T00:28:10+00:00,[3].grouping_key,,corinthians
+2026-12-22T00:28:10+00:00,[3].home.id,,sc_corinthians_paulista_basquete
+2026-12-22T00:28:10+00:00,[3].home.name,,SC Corinthians Paulista
+2026-12-22T00:28:10+00:00,[3].home.numerical_id,,31149
+2026-12-22T00:28:10+00:00,[3].home_team,,Corinthians
+2026-12-22T00:28:10+00:00,[3].id,,117406867061415
+2026-12-22T00:28:10+00:00,[3].is_active,,True
+2026-12-22T00:28:10+00:00,[3].is_alternate_line,,False
+2026-12-22T00:28:10+00:00,[3].is_impossible_scoreline,,False
+2026-12-22T00:28:10+00:00,[3].is_live,,True
+2026-12-22T00:28:10+00:00,[3].is_main_line,,True
+2026-12-22T00:28:10+00:00,[3].is_player_prop,,False
+2026-12-22T00:28:10+00:00,[3].is_stale_pregame_price,,False
+2026-12-22T00:28:10+00:00,[3].league,,brazil_-_nbb
+2026-12-22T00:28:10+00:00,[3].line,,
+2026-12-22T00:28:10+00:00,[3].market_id,,399027431
+2026-12-22T00:28:10+00:00,[3].market_segment,,2nd_half
+2026-12-22T00:28:10+00:00,[3].market_type,,2nd_half_team_total_odd_even
+2026-12-22T00:28:10+00:00,[3].odds_american,,-115
+2026-12-22T00:28:10+00:00,[3].odds_decimal,,1.87
+2026-12-22T00:28:10+00:00,[3].odds_probability,,0.5349
+2026-12-22T00:28:10+00:00,[3].price_updated_at,,2026-12-22T00:25:41.213327Z
+2026-12-22T00:28:10+00:00,[3].selection,,Corinthians Odd
+2026-12-22T00:28:10+00:00,[3].selection_id,,0QA399027431#2411543136_13L83605Q10Q211
+2026-12-22T00:28:10+00:00,[3].selection_type,,home_odd
+2026-12-22T00:28:10+00:00,[3].sport,,basketball
+2026-12-22T00:28:10+00:00,[3].sportsbook,,draftkings
+2026-12-22T00:28:10+00:00,[3].team_id,,sc_corinthians_paulista_basquete
+2026-12-22T00:28:10+00:00,[3].team_side,,home
+2026-12-22T00:28:10+00:00,[3].timestamp,,2026-12-22T00:28:09.015267097Z
+2026-12-22T00:28:10+00:00,[4].away.id,,cruzeiro_basquete
+2026-12-22T00:28:10+00:00,[4].away.name,,Cruzeiro Basquete
+2026-12-22T00:28:10+00:00,[4].away.numerical_id,,31151
+2026-12-22T00:28:10+00:00,[4].away_team,,Cruzeiro
+2026-12-22T00:28:10+00:00,[4].deep_link,,https://api.sharpapi.io/api/v1/deeplink/221260260415732
+2026-12-22T00:28:10+00:00,[4].event_id,,brazil_-_nbb_corinthianspaulista_cruzeiro_2026-12-21_b3
+2026-12-22T00:28:10+00:00,[4].event_start_time,,2026-12-21T23:00Z
+2026-12-22T00:28:10+00:00,[4].event_uuid,,4fae2699085f9872
+2026-12-22T00:28:10+00:00,[4].external_event_id,,35228369
+2026-12-22T00:28:10+00:00,[4].grouping_key,,corinthians
+2026-12-22T00:28:10+00:00,[4].home.id,,sc_corinthians_paulista_basquete
+2026-12-22T00:28:10+00:00,[4].home.name,,SC Corinthians Paulista
+2026-12-22T00:28:10+00:00,[4].home.numerical_id,,31149
+2026-12-22T00:28:10+00:00,[4].home_team,,Corinthians
+2026-12-22T00:28:10+00:00,[4].id,,221260260415732
+2026-12-22T00:28:10+00:00,[4].is_active,,True
+2026-12-22T00:28:10+00:00,[4].is_alternate_line,,False
+2026-12-22T00:28:10+00:00,[4].is_impossible_scoreline,,False
+2026-12-22T00:28:10+00:00,[4].is_live,,True
+2026-12-22T00:28:10+00:00,[4].is_main_line,,True
+2026-12-22T00:28:10+00:00,[4].is_player_prop,,False
+2026-12-22T00:28:10+00:00,[4].is_stale_pregame_price,,False
+2026-12-22T00:28:10+00:00,[4].league,,brazil_-_nbb
+2026-12-22T00:28:10+00:00,[4].line,,
+2026-12-22T00:28:10+00:00,[4].market_id,,399027431
+2026-12-22T00:28:10+00:00,[4].market_segment,,2nd_half
+2026-12-22T00:28:10+00:00,[4].market_type,,2nd_half_team_total_odd_even
+2026-12-22T00:28:10+00:00,[4].odds_american,,-115
+2026-12-22T00:28:10+00:00,[4].odds_decimal,,1.87
+2026-12-22T00:28:10+00:00,[4].odds_probability,,0.5349
+2026-12-22T00:28:10+00:00,[4].price_updated_at,,2026-12-22T00:25:41.213300Z
+2026-12-22T00:28:10+00:00,[4].selection,,Corinthians Even
+2026-12-22T00:28:10+00:00,[4].selection_id,,0QA399027431#2411543156_13L83605Q10Q210
+2026-12-22T00:28:10+00:00,[4].selection_type,,home_even
+2026-12-22T00:28:10+00:00,[4].sport,,basketball
+2026-12-22T00:28:10+00:00,[4].sportsbook,,draftkings
+2026-12-22T00:28:10+00:00,[4].team_id,,sc_corinthians_paulista_basquete
+2026-12-22T00:28:10+00:00,[4].team_side,,home
+2026-12-22T00:28:10+00:00,[4].timestamp,,2026-12-22T00:28:09.015267097Z
