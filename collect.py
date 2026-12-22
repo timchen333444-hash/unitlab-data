@@ -84,11 +84,33 @@ def underdog():
 
 
 def sharpapi():
+    """Player props only, main lines, pregame, paged by cursor (free tier: 12 requests/min)."""
+    import time
     key = os.environ.get("SHARPAPI_KEY")
     if not key:
         raise RuntimeError("SHARPAPI_KEY secret is not set")
-    q = os.environ.get("SHARPAPI_QUERY", "limit=1000")
-    return get(f"https://api.sharpapi.io/api/v1/odds?{q}", {"X-API-Key": key})
+    keep = ("sportsbook", "league", "event_id", "home_team", "away_team", "market_type", "selection",
+            "selection_type", "line", "odds_american", "odds_probability", "event_start_time",
+            "is_main_line", "is_alternate_line", "price_updated_at")
+    props, calls = [], 0
+    for lg in ("nba", "nfl", "nhl", "ncaab"):
+        cursor = None
+        for _ in range(6):
+            q = f"league={lg}&is_player_prop=true&is_live=false&limit=200"
+            if cursor:
+                q += f"&cursor={cursor}"
+            if calls:
+                time.sleep(5.5)
+            d = get(f"https://api.sharpapi.io/api/v1/odds?{q}", {"X-API-Key": key})
+            calls += 1
+            rows = [r for r in d.get("data", []) if r.get("is_player_prop")]
+            ATTEMPTS.append(f"sharpapi {lg}: {len(d.get('data', []))} rows, {len(rows)} props")
+            props += [{k: r.get(k) for k in keep} for r in rows]
+            pg = d.get("pagination") or {}
+            cursor = pg.get("next_cursor")
+            if not pg.get("has_more") or not cursor:
+                break
+    return {"ts": TS, "count": len(props), "props": props}
 
 
 def main():
@@ -104,9 +126,9 @@ def main():
             status["errors"][name] = repr(e)[:300]
             latest[name] = []
     try:
-        with open("out/sharpapi_raw.json", "w") as f:
-            json.dump(sharpapi(), f)
-        status["counts"]["sharpapi"] = "saved"
+        sa = sharpapi()
+        json.dump(sa, open("out/sharpapi_props.json", "w"))
+        status["counts"]["sharpapi_props"] = sa["count"]
     except Exception as e:
         status["errors"]["sharpapi"] = repr(e)[:300]
     # history: append only new or changed lines since the previous snapshot
