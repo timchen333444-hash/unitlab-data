@@ -1,171 +1,117 @@
-#!/usr/bin/env python3
+"""Unit Lab data collector: snapshots PrizePicks + Underdog lines and SharpAPI
+(DraftKings/FanDuel) odds every run. Writes to ./out; the workflow publishes it."""
+import csv, datetime as dt, glob, gzip, json, os, shutil, urllib.request
 
-import csv
-import json
-import os
-import sys
-from datetime import datetime, timezone
-from pathlib import Path
-from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept": "application/json"}
+NOW = dt.datetime.now(dt.timezone.utc)
+TS = NOW.strftime("%Y-%m-%dT%H:%M:%SZ")
+FIELDS = ["ts", "app", "league", "player", "team", "stat", "line", "type", "higher", "lower", "start"]
 
 
-API_URL = "https://api.sharpapi.io/api/v1/odds"
-ROOT = Path(__file__).resolve().parent
-LIMIT = os.getenv("SHARPAPI_LIMIT", "5")
+def get(url, headers=None):
+    req = urllib.request.Request(url, headers={**UA, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=45) as r:
+        body = r.read()
+        if r.headers.get("Content-Encoding") == "gzip":
+            body = gzip.decompress(body)
+        return json.loads(body)
 
 
-def utc_now():
-    return datetime.now(timezone.utc)
+def prizepicks():
+    d = get("https://api.prizepicks.com/projections?per_page=10000&single_stat=true")
+    inc = d.get("included", [])
+    players = {i["id"]: i.get("attributes", {}) for i in inc if i.get("type") in ("new_player", "player")}
+    leagues = {i["id"]: i.get("attributes", {}).get("name") for i in inc if i.get("type") == "league"}
+    rows = []
+    for p in d.get("data", []):
+        a, rel = p.get("attributes", {}), p.get("relationships", {})
+        pl = players.get(((rel.get("new_player") or {}).get("data") or {}).get("id"), {})
+        lid = ((rel.get("league") or {}).get("data") or {}).get("id")
+        rows.append({"app": "PP", "league": leagues.get(lid) or pl.get("league"),
+                     "player": pl.get("name") or pl.get("display_name"), "team": pl.get("team"),
+                     "stat": a.get("stat_type"), "line": a.get("line_score"),
+                     "type": a.get("odds_type") or "standard", "higher": None, "lower": None,
+                     "start": a.get("start_time")})
+    return rows
 
 
-def flatten(value, prefix=""):
-    """Flatten JSON values into path/value pairs for change tracking."""
-    items = {}
-    if isinstance(value, dict):
-        for key in sorted(value):
-            path = f"{prefix}.{key}" if prefix else str(key)
-            items.update(flatten(value[key], path))
-    elif isinstance(value, list):
-        if not value:
-            items[prefix] = "[]"
-        for index, item in enumerate(value):
-            path = f"{prefix}[{index}]"
-            items.update(flatten(item, path))
+def underdog():
+    err = None
+    for v in ("v6", "v5", "v4"):
+        try:
+            d = get(f"https://api.underdogfantasy.com/beta/{v}/over_under_lines")
+            break
+        except Exception as e:  # try the next API version
+            err = e
     else:
-        items[prefix or "$"] = value
-    return items
+        raise err
+    players = {p.get("id"): p for p in d.get("players", [])}
+    apps = {a.get("id"): a for a in d.get("appearances", [])}
+    games = {g.get("id"): g for g in d.get("games", []) + d.get("solo_games", [])}
+    rows = []
+    for ln in d.get("over_under_lines", []):
+        ou = ln.get("over_under") or {}
+        st = ou.get("appearance_stat") or {}
+        ap = apps.get(st.get("appearance_id"), {})
+        pl = players.get(ap.get("player_id"), {})
+        g = games.get(ap.get("match_id"), {})
+        opts = {o.get("choice"): o.get("payout_multiplier") for o in ln.get("options", [])}
+        name = f"{pl.get('first_name', '')} {pl.get('last_name', '')}".strip()
+        rows.append({"app": "UD", "league": pl.get("sport_id"), "player": name or ou.get("title"),
+                     "team": pl.get("team_id"), "stat": st.get("display_stat") or st.get("stat"),
+                     "line": ln.get("stat_value"), "type": ln.get("line_type") or "standard",
+                     "higher": opts.get("higher"), "lower": opts.get("lower"),
+                     "start": g.get("scheduled_at")})
+    return rows
 
 
-def write_json(path, value):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
-
-def get_previous_snapshot():
-    path = ROOT / "latest.json"
-    if not path.exists():
-        return None
-    try:
-        snapshot = json.loads(path.read_text(encoding="utf-8"))
-        return snapshot.get("data", snapshot)
-    except (json.JSONDecodeError, OSError):
-        return None
-
-
-def update_history(previous, current, timestamp):
-    now = timestamp
-    history_dir = ROOT / "history"
-    history_dir.mkdir(parents=True, exist_ok=True)
-    csv_path = history_dir / f"{now.strftime('%Y-%m-%d')}.csv"
-
-    previous_values = flatten(previous) if previous is not None else {}
-    current_values = flatten(current)
-    changes = []
-
-    for path in sorted(set(previous_values) | set(current_values)):
-        old = previous_values.get(path, "")
-        new = current_values.get(path, "")
-        if old != new:
-            changes.append((now.isoformat(timespec="seconds"), path, old, new))
-
-    if not changes:
-        return 0
-
-    write_header = not csv_path.exists()
-    with csv_path.open("a", newline="", encoding="utf-8") as handle:
-        writer = csv.writer(handle)
-        if write_header:
-            writer.writerow(["timestamp", "path", "previous", "current"])
-        writer.writerows(changes)
-    return len(changes)
+def sharpapi():
+    key = os.environ.get("SHARPAPI_KEY")
+    if not key:
+        raise RuntimeError("SHARPAPI_KEY secret is not set")
+    q = os.environ.get("SHARPAPI_QUERY", "limit=1000")
+    return get(f"https://api.sharpapi.io/api/v1/odds?{q}", {"X-API-Key": key})
 
 
 def main():
-    key = os.getenv("SHARPAPI_KEY")
-    if not key:
-        status = {
-            "ok": False,
-            "error": "SHARPAPI_KEY is not set",
-            "collected_at": utc_now().isoformat(timespec="seconds"),
-        }
-        write_json(ROOT / "status.json", status)
-        print(status["error"], file=sys.stderr)
-        return 1
-
-    timestamp = utc_now()
-    query = urlencode({"limit": LIMIT})
-    request = Request(
-        f"{API_URL}?{query}",
-        headers={
-            "X-API-Key": key,
-            "Accept": "application/json",
-            "User-Agent": "unitlab-data/1.0",
-        },
-        method="GET",
-    )
-
+    os.makedirs("out/history", exist_ok=True)
+    for f in sorted(glob.glob("prev/history/*.csv"))[-14:]:  # keep 14 days of history
+        shutil.copy(f, "out/history/")
+    status, latest = {"ts": TS, "errors": {}, "counts": {}}, {"ts": TS}
+    for name, fn in (("pp", prizepicks), ("ud", underdog)):
+        try:
+            latest[name] = fn()
+            status["counts"][name] = len(latest[name])
+        except Exception as e:
+            status["errors"][name] = repr(e)[:300]
+            latest[name] = []
     try:
-        with urlopen(request, timeout=30) as response:
-            raw_body = response.read()
-            content_type = response.headers.get("Content-Type", "")
-    except HTTPError as exc:
-        status = {
-            "ok": False,
-            "error": f"SharpAPI returned HTTP {exc.code}",
-            "collected_at": timestamp.isoformat(timespec="seconds"),
-        }
-        write_json(ROOT / "status.json", status)
-        print(status["error"], file=sys.stderr)
-        return 1
-    except (URLError, TimeoutError) as exc:
-        status = {
-            "ok": False,
-            "error": f"Could not reach SharpAPI: {exc}",
-            "collected_at": timestamp.isoformat(timespec="seconds"),
-        }
-        write_json(ROOT / "status.json", status)
-        print(status["error"], file=sys.stderr)
-        return 1
-
-    try:
-        data = json.loads(raw_body)
-    except json.JSONDecodeError as exc:
-        status = {
-            "ok": False,
-            "error": f"SharpAPI returned invalid JSON: {exc}",
-            "collected_at": timestamp.isoformat(timespec="seconds"),
-        }
-        write_json(ROOT / "status.json", status)
-        print(status["error"], file=sys.stderr)
-        return 1
-
-    previous = get_previous_snapshot()
-    if isinstance(data, dict) and "data" in data:
-        current = data["data"]
-    else:
-        current = data
-
-    (ROOT / "sharpapi_raw.json").write_bytes(raw_body)
-    latest = {
-        "collected_at": timestamp.isoformat(timespec="seconds"),
-        "data": data,
-    }
-    write_json(ROOT / "latest.json", latest)
-
-    change_count = update_history(previous, current, timestamp)
-    status = {
-        "ok": True,
-        "error": None,
-        "collected_at": timestamp.isoformat(timespec="seconds"),
-        "http_content_type": content_type,
-        "changes": change_count,
-    }
-    write_json(ROOT / "status.json", status)
-    print(f"Collected odds: {change_count} changed values")
-    return 0
+        with open("out/sharpapi_raw.json", "w") as f:
+            json.dump(sharpapi(), f)
+        status["counts"]["sharpapi"] = "saved"
+    except Exception as e:
+        status["errors"]["sharpapi"] = repr(e)[:300]
+    # history: append only new or changed lines since the previous snapshot
+    prev = {}
+    if os.path.exists("prev/latest.json"):
+        old = json.load(open("prev/latest.json"))
+        for r in old.get("pp", []) + old.get("ud", []):
+            prev[(r["app"], r["player"], r["stat"], r["type"])] = (r["line"], r["higher"], r["lower"])
+    hist = f"out/history/{NOW:%Y-%m-%d}.csv"
+    new = not os.path.exists(hist)
+    with open(hist, "a", newline="") as f:
+        w = csv.DictWriter(f, FIELDS)
+        if new:
+            w.writeheader()
+        for r in latest["pp"] + latest["ud"]:
+            k = (r["app"], r["player"], r["stat"], r["type"])
+            if prev.get(k) != (r["line"], r["higher"], r["lower"]):
+                w.writerow({"ts": TS, **r})
+    json.dump(latest, open("out/latest.json", "w"))
+    json.dump(status, open("out/status.json", "w"), indent=1)
+    print(json.dumps(status))
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
