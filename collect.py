@@ -18,8 +18,29 @@ def get(url, headers=None):
         return json.loads(body)
 
 
+ATTEMPTS = []
+
+
+def first_ok(urls, headers):
+    """Try each URL; log every status so status.json shows what works."""
+    err = None
+    for u in urls:
+        try:
+            d = get(u, headers)
+            ATTEMPTS.append(f"OK {u}")
+            return d
+        except Exception as e:
+            ATTEMPTS.append(f"{getattr(e, 'code', repr(e)[:60])} {u}")
+            err = e
+    raise err
+
+
 def prizepicks():
-    d = get("https://api.prizepicks.com/projections?per_page=10000&single_stat=true")
+    h = {"Origin": "https://app.prizepicks.com", "Referer": "https://app.prizepicks.com/",
+         "Accept-Language": "en-US,en;q=0.9"}
+    d = first_ok(["https://api.prizepicks.com/projections?per_page=10000&single_stat=true",
+                  "https://partner-api.prizepicks.com/projections?per_page=1000",
+                  "https://api.prizepicks.com/projections?league_id=7&per_page=1000"], h)
     inc = d.get("included", [])
     players = {i["id"]: i.get("attributes", {}) for i in inc if i.get("type") in ("new_player", "player")}
     leagues = {i["id"]: i.get("attributes", {}).get("name") for i in inc if i.get("type") == "league"}
@@ -37,15 +58,11 @@ def prizepicks():
 
 
 def underdog():
-    err = None
-    for v in ("v6", "v5", "v4"):
-        try:
-            d = get(f"https://api.underdogfantasy.com/beta/{v}/over_under_lines")
-            break
-        except Exception as e:  # try the next API version
-            err = e
-    else:
-        raise err
+    h = {"Origin": "https://underdogfantasy.com", "Referer": "https://underdogfantasy.com/",
+         "Client-Type": "web", "Client-Version": "20261220"}
+    urls = [f"https://api.underdogfantasy.com/beta/{v}/over_under_lines" for v in ("v7", "v6", "v5", "v3")]
+    urls += [f"https://api.underdogfantasy.com/{v}/over_under_lines" for v in ("v2", "v1")]
+    d = first_ok(urls, h)
     players = {p.get("id"): p for p in d.get("players", [])}
     apps = {a.get("id"): a for a in d.get("appearances", [])}
     games = {g.get("id"): g for g in d.get("games", []) + d.get("solo_games", [])}
@@ -108,6 +125,7 @@ def main():
             k = (r["app"], r["player"], r["stat"], r["type"])
             if prev.get(k) != (r["line"], r["higher"], r["lower"]):
                 w.writerow({"ts": TS, **r})
+    status["attempts"] = ATTEMPTS
     json.dump(latest, open("out/latest.json", "w"))
     json.dump(status, open("out/status.json", "w"), indent=1)
     print(json.dumps(status))
