@@ -1,0 +1,38 @@
+{
+ "ts": "2026-12-26T12:33:02Z",
+ "errors": {},
+ "counts": {
+  "pp": 30628,
+  "ud": 8995,
+  "sharpapi_props": 3600
+ },
+ "attempts": [
+  "403 https://api.prizepicks.com/projections?per_page=10000&single_stat=true",
+  "OK https://partner-api.prizepicks.com/projections?per_page=1000",
+  "404 https://api.underdogfantasy.com/beta/v7/over_under_lines",
+  "426 https://api.underdogfantasy.com/beta/v6/over_under_lines",
+  "426 https://api.underdogfantasy.com/beta/v5/over_under_lines",
+  "426 https://api.underdogfantasy.com/beta/v3/over_under_lines",
+  "400 https://api.underdogfantasy.com/v2/over_under_lines",
+  "OK https://api.underdogfantasy.com/v1/over_under_lines",
+  "sharpapi nba: 200 rows, 200 props",
+  "sharpapi nba: 200 rows, 200 props",
+  "sharpapi nba: 200 rows, 200 props",
+  "sharpapi nba: 200 rows, 200 props",
+  "sharpapi nba: 200 rows, 200 props",
+  "sharpapi nba: 200 rows, 200 props",
+  "sharpapi nfl: 200 rows, 200 props",
+  "sharpapi nfl: 200 rows, 200 props",
+  "sharpapi nfl: 200 rows, 200 props",
+  "sharpapi nfl: 200 rows, 200 props",
+  "sharpapi nfl: 200 rows, 200 props",
+  "sharpapi nfl: 200 rows, 200 props",
+  "sharpapi nhl: 200 rows, 200 props",
+  "sharpapi nhl: 200 rows, 200 props",
+  "sharpapi nhl: 200 rows, 200 props",
+  "sharpapi nhl: 200 rows, 200 props",
+  "sharpapi nhl: 200 rows, 200 props",
+  "sharpapi nhl: 200 rows, 200 props",
+  "sharpapi ncaab: 0 rows, 0 props"
+ ]
+}
